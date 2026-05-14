@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka+One&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-arcade: "Press Start 2P", cursive;
+  --font-body: "Fredoka One", cursive;
+
+  --animate-pop: molePop 0.25s ease-out forwards;
+  --animate-hide: moleHide 0.2s ease-in forwards;
+  --animate-whack: moleWhack 0.35s ease-out forwards;
+  --animate-score-float: scoreFloat 0.85s ease-out forwards;
+  --animate-float: float 2s ease-in-out infinite;
+  --animate-bg-star: bgPulse 3s ease-in-out infinite;
+}
+
+@keyframes molePop {
+  0% {
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-12%) scale(1.12);
+  }
+  100% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes moleHide {
+  0% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes moleWhack {
+  0% {
+    transform: translateY(0%) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-5%) rotate(-25deg) scale(1.2);
+  }
+  40% {
+    transform: translateY(0%) rotate(10deg) scale(0.85);
+  }
+  60% {
+    transform: translateY(5%) rotate(-5deg) scale(0.9);
+  }
+  100% {
+    transform: translateY(100%) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes scoreFloat {
+  0% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-55px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bgPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@theme {
+  --animate-pulsing: pulsing 1s infinite;
+  --animate-scene-enter: scene-enter 400ms ease-out both;
+  --animate-bounce-hand: bounce-hand 1s ease-in-out infinite both;
+
+  @keyframes pulsing {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes scene-enter {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce-hand {
+    0%,
+    100% {
+      transform: translate(-50%, 0);
+    }
+    50% {
+      transform: translate(-50%, -10px);
+    }
+  }
+}
+
+* {
+  @apply select-none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: white;
+}
+
+.app {
+  position: absolute;
+  width: 462px;
+  height: 820px;
+  transform-origin: top left;
+  will-change: transform;
+}
